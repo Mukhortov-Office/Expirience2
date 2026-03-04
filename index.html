@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Animated Light Buttons</title>
+	<style>
+		:root{--bg:#0f1724;--card:#0b1220;--accent:#6ee7b7;--btn-height:56px}
+		html,body{height:100%;}
+		body{
+			margin:0;display:flex;align-items:center;justify-content:center;
+			font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+			background: radial-gradient(1200px 600px at 10% 10%, #071026 0%, transparent 15%),
+									radial-gradient(900px 400px at 90% 90%, #081225 0%, transparent 12%),
+									var(--bg);
+			color:#e6eef8;
+		}
+		.wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:center;padding:40px}
+
+		.glow-button{
+			--w:260px;
+			position:relative;display:inline-block;width:var(--w);height:var(--btn-height);
+			line-height:var(--btn-height);text-align:center;border-radius:12px;overflow:hidden;
+			text-decoration:none;color:inherit;font-weight:600;font-size:16px;letter-spacing:0.2px;
+			background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+			border:1px solid rgba(255,255,255,0.06);box-shadow:0 6px 18px rgba(2,6,23,0.6);
+			transition:transform .22s ease, box-shadow .22s ease;
+			backdrop-filter: blur(6px);
+		}
+		.glow-button:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(110,231,183,0.12)}
+
+		/* steady subtle glow */
+		.glow-button::after{
+			content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;
+			box-shadow:0 0 30px 6px rgba(110,231,183,0.03) inset;
+			transition:box-shadow .25s ease;
+		}
+		.glow-button:hover::after{box-shadow:0 0 48px 10px rgba(110,231,183,0.10) inset}
+
+		/* sweeping light */
+		.glow-button::before{
+			content:"";position:absolute;top:-40%;left:-120%;width:40%;height:200%;
+			background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+			transform:rotate(18deg);filter:blur(6px);opacity:0.9;transition:none;
+		}
+		.glow-button:hover::before{animation:light-sweep .9s forwards ease-in-out}
+
+		@keyframes light-sweep{
+			0%{left:-120%;opacity:0}
+			10%{opacity:0.9}
+			60%{left:120%;opacity:0.9}
+			100%{left:220%;opacity:0}
+		}
+
+		/* accent colors for distinct buttons */
+		.btn-green{color:#052214;background-image:linear-gradient(180deg,#a7f3d0,#6ee7b7);border:1px solid rgba(110,231,183,0.35)}
+		.btn-blue{color:#06122b;background-image:linear-gradient(180deg,#a5b8ff,#7ea0ff);border:1px solid rgba(126,160,255,0.28)}
+		.btn-orange{color:#2b1000;background-image:linear-gradient(180deg,#ffd8a8,#ffb66b);border:1px solid rgba(255,182,107,0.25)}
+
+		/* small label small-print */
+		.caption{display:block;text-align:center;margin-top:22px;font-size:13px;color:rgba(230,238,248,0.6)}
+
+		@media (max-width:520px){.wrap{padding:20px}.glow-button{width:100%;max-width:320px}}
+
+		/* birthday note */
+		.birthday-note{position:fixed;top:18px;left:18px;background:rgba(255,255,255,0.03);color:#e6eef8;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);font-size:13px;box-shadow:0 6px 18px rgba(2,6,23,0.5)}
+		@media (max-width:520px){.birthday-note{left:12px;right:12px;top:12px;text-align:center}}
+	</style>
+</head>
+<body>
+	<div class="birthday-note">Mukhortov prodaction Hi taran happy birthday:}</div>
+	<main>
+		<div class="wrap">
+			<a class="glow-button btn-green" href="https://itnauka.org/services/digital_literacy/mouse_skills/mouse103/index.html" target="_blank" rel="noopener noreferrer" aria-label="Mouse Hospital">
+				Mouse Hospital
+			</a>
+
+			<a class="glow-button btn-blue" href="https://itnauka.org/services/quizes/save_server/index.html" target="_blank" rel="noopener noreferrer" aria-label="Office Protection">
+				Office Protection
+			</a>
+
+			<a class="glow-button btn-orange" href="https://itnauka.org/services/digital_literacy/mouse_skills/click/index.html" target="_blank" rel="noopener noreferrer" aria-label="Mouse Race">
+				Mouse Race
+			</a>
+		</div>
+	</main>
+</body>
+</html>
+
